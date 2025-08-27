@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Bootstrap | ePortfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #5f27cd;
+      --secondary: #54a0ff;
+      --accent: #10ac84;
+      --bg-light: #f1f2f6;
+      --card-radius: 1rem;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg-light);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    .navbar .nav-link {
+      color: #fff;
+      transition: 0.3s;
+    }
+    .navbar .nav-link.active, .navbar .nav-link:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      border-radius: 0 0 var(--card-radius) var(--card-radius);
+    }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; }
+    .hero p { font-size: 1.2rem; margin-top: 0.5rem; }
+
+    /* Cards */
+    .bs-card {
+      background: linear-gradient(135deg, #feca57, #ff6b6b);
+      color: #fff;
+      border-radius: var(--card-radius);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .bs-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    /* Buttons */
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      color: #fff;
+      transition: transform 0.2s;
+    }
+    .btn-gradient:hover { transform: scale(1.05); }
+
+    /* Modal customization */
+    .modal-header { background: var(--primary); color: #fff; }
+    .modal-footer .btn-primary { background: var(--accent); border: none; }
+
+    /* Footer */
+    .footer {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">My ePortfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="nav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link active" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>Bootstrap — Fast & Modern UI</h1>
+    <p>Responsive grid, utility classes, components, and interactive elements.</p>
+  </div>
+</section>
+
+<main class="container py-5">
+  <!-- Grid Cards -->
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="bs-card">
+        <i class="fa-solid fa-th-large fa-2x mb-2"></i>
+        <p>.col-* responsive grid</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="bs-card">
+        <i class="fa-solid fa-layer-group fa-2x mb-2"></i>
+        <p>Card components</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="bs-card">
+        <i class="fa-solid fa-bolt fa-2x mb-2"></i>
+        <p>Utility classes</p>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <div class="bs-card">
+        <i class="fa-solid fa-sliders fa-2x mb-2"></i>
+        <p>Modals & Buttons</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Demo -->
+  <div class="mt-4 text-center">
+    <button class="btn btn-gradient me-2" data-bs-toggle="modal" href="#demoModal">Launch Modal</button>
+    <span class="badge bg-success">Example Badge</span>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Bootstrap Modal</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          This modal demonstrates Bootstrap's interactive components with minimal JS.
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-primary">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info mt-4">
+    <strong>What this shows:</strong> Responsive grid, gradient cards, buttons, badges, modals, and utility classes.
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">© 2025 | ePortfolio for CET138</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Stack Development | ePortfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1dd1a1;
+      --secondary: #ff9f43;
+      --accent: #576574;
+      --bg-light: #f8f9fa;
+      --card-radius: 1rem;
+    }
+
+    body { font-family: 'Segoe UI', sans-serif; background: var(--bg-light); }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    .navbar .nav-link { color: #fff; font-weight: 500; transition: 0.3s; }
+    .navbar .nav-link.active, .navbar .nav-link:hover { color: var(--accent); }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      border-radius: 0 0 var(--card-radius) var(--card-radius);
+    }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; }
+    .hero p { font-size: 1.2rem; margin-top: 0.5rem; }
+
+    /* Cards */
+    .fs-card {
+      background: #fff;
+      border-radius: var(--card-radius);
+      padding: 1.5rem;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      transition: transform 0.3s;
+    }
+    .fs-card:hover { transform: translateY(-8px); }
+
+    .diagram { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .diagram div { flex: 1; min-width: 120px; background: var(--bg-light); border-radius: var(--card-radius); padding: 1rem; text-align: center; font-weight: 600; }
+    .diagram span { font-size: 2rem; color: var(--accent); }
+
+    /* Accordion */
+    .accordion-button { font-weight: 600; color: var(--accent); }
+    .accordion-button:focus { box-shadow: none; }
+
+    /* Mini Demo */
+    .demo-card { background: #fff; padding: 1rem; border-radius: var(--card-radius); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    #userList li { font-size: 0.9rem; }
+
+    /* Footer */
+    .footer { background: var(--accent); color: #fff; padding: 2rem 0; font-size: 0.9rem; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">My ePortfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="nav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto gap-2">
+        <li class="nav-item"><a class="nav-link active" href="fullstack.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1>Full Stack Development</h1>
+    <p>Build end-to-end applications: front-end, back-end, database, and deployment</p>
+  </div>
+</section>
+
+<main class="container py-5">
+  <div class="row g-4">
+    <!-- Left Column -->
+    <div class="col-lg-7">
+      <div class="fs-card">
+        <h2 class="h5 fw-bold">Overview</h2>
+        <p>Full stack development includes creating the <strong>front-end</strong> (UI/UX), <strong>back-end</strong> (APIs, business logic), and <strong>database</strong> management, plus deployment and DevOps tasks.</p>
+        <div class="diagram my-3">
+          <div><i class="fas fa-desktop fa-2x"></i><br>Browser<br><small>HTML • CSS • JS</small></div>
+          <span>⇄</span>
+          <div><i class="fas fa-server fa-2x"></i><br>Server/API<br><small>Routing • Auth</small></div>
+          <span>⇄</span>
+          <div><i class="fas fa-database fa-2x"></i><br>Database<br><small>Tables • Queries</small></div>
+        </div>
+      </div>
+
+      <div class="fs-card">
+        <h3 class="h6 fw-bold">Key Responsibilities</h3>
+        <ul>
+          <li><strong>Front-end:</strong> Interactive UI, responsive design, accessibility.</li>
+          <li><strong>Back-end:</strong> APIs, server logic, authentication, security.</li>
+          <li><strong>Database:</strong> Schema design, CRUD, indexing.</li>
+          <li><strong>DevOps:</strong> CI/CD, hosting, monitoring.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-lg-5">
+      <div class="accordion fs-card" id="fsAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#flow">Client–Server Flow</button>
+          </h2>
+          <div id="flow" class="accordion-collapse collapse show" data-bs-parent="#fsAccordion">
+            <div class="accordion-body small">
+              1) User interacts → 2) JS sends request → 3) Server processes → 4) DB queried → 5) Response updates UI.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#security">Security Basics</button>
+          </h2>
+          <div id="security" class="accordion-collapse collapse" data-bs-parent="#fsAccordion">
+            <div class="accordion-body small">
+              Input validation, authentication, HTTPS, secrets, and least-privilege access.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#performance">Performance</button>
+          </h2>
+          <div id="performance" class="accordion-collapse collapse" data-bs-parent="#fsAccordion">
+            <div class="accordion-body small">
+              Lazy loading, caching, minification, CDNs, DB indexing, and API pagination.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-card mt-4 text-center">
+        <h4 class="h6 text-muted text-uppercase mb-2">Mini Demo</h4>
+        <p class="small">Fetch example users from a mock server (simulated via JS).</p>
+        <button id="loadUsers" class="btn btn-primary btn-sm mb-2">Load Users</button>
+        <ul id="userList" class="list-group list-group-flush"></ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">© 2025 | ePortfolio for CET138</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const users = ["Abhishek", "Sita", "Ram", "Geeta"];
+  document.getElementById("loadUsers").addEventListener("click", () => {
+    const ul = document.getElementById("userList");
+    ul.innerHTML = "";
+    users.forEach(u => {
+      const li = document.createElement("li");
+      li.className = "list-group-item";
+      li.textContent = u;
+      ul.appendChild(li);
+    });
+  });
+</script>
+</body>
+</html>
